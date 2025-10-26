@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accurate Testing & Analysis OPC Pvt. Ltd.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(0deg); }
+            100% { transform: rotateY(360deg) rotateX(360deg); }
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes particles {
+            0% { transform: translateY(100vh) translateX(0px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+        }
+        
+        .molecule {
+            animation: rotate3d 10s linear infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .wave-animation {
+            animation: wave 3s ease-in-out infinite;
+        }
+        
+        .particle {
+            animation: particles 8s linear infinite;
+        }
+        
+        .glow-pulse {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .hero-bg {
+            background: #0057B8;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .water-bg {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .air-bg {
+            background: linear-gradient(45deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        .nav-sticky {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .timeline-item {
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+            transform: translateX(-50%);
+        }
+        
+        .chatbot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 1000;
+            background: #25d366;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #1da851;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-sticky transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+               <div class="text-2xl font-bold text-blue-600 flex items-center">
+  <img src="company-logo.png" alt="ATA Logo" class="h-11 w-auto" />
+  Accurate Testing & Analysis OPC Pvt. Ltd.
+</div>
+
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#water-testing" class="text-gray-700 hover:text-blue-600 transition-colors">Water Testing</a>
+                    <a href="#air-testing" class="text-gray-700 hover:text-blue-600 transition-colors">Air Testing</a>
+                    <a href="#instruments" class="text-gray-700 hover:text-blue-600 transition-colors">Instruments</a>
+                    <a href="#blogs" class="text-gray-700 hover:text-blue-600 transition-colors">Blogs</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative">
+        <div class="container mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight text-white">
+                        Accuracy.<br>
+                        Reliability.<br>
+                        <span class="text-white">Compliance.</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">
+                        NABL Accredited Calibration & Testing Laboratory
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-green-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-green-600 transition-all transform hover:scale-105">
+                            Explore Services
+                        </button>
+                        <button class="border-2 border-green-500 text-green-500 px-8 py-4 rounded-full font-semibold hover:bg-green-500 hover:text-white transition-all">
+                            Request Quote
+                        </button>
+                        <button class="bg-green-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-green-600 transition-all">
+                            📱 WhatsApp Us
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="molecule w-64 h-64 relative">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <!-- Molecule structure -->
+                            <circle cx="100" cy="50" r="15" fill="#3b82f6" class="floating"/>
+                            <circle cx="50" cy="100" r="12" fill="#ef4444" class="floating" style="animation-delay: 0.5s"/>
+                            <circle cx="150" cy="100" r="12" fill="#10b981" class="floating" style="animation-delay: 1s"/>
+                            <circle cx="75" cy="150" r="10" fill="#f59e0b" class="floating" style="animation-delay: 1.5s"/>
+                            <circle cx="125" cy="150" r="10" fill="#8b5cf6" class="floating" style="animation-delay: 2s"/>
+                            
+                            <!-- Bonds -->
+                            <line x1="100" y1="50" x2="50" y2="100" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+                            <line x1="100" y1="50" x2="150" y2="100" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+                            <line x1="50" y1="100" x2="75" y2="150" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+                            <line x1="150" y1="100" x2="125" y2="150" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating particles -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="particle absolute w-2 h-2 bg-white rounded-full opacity-70" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle absolute w-1 h-1 bg-yellow-300 rounded-full opacity-70" style="left: 20%; animation-delay: 1s;"></div>
+            <div class="particle absolute w-3 h-3 bg-blue-300 rounded-full opacity-70" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="particle absolute w-2 h-2 bg-green-300 rounded-full opacity-70" style="left: 40%; animation-delay: 3s;"></div>
+            <div class="particle absolute w-1 h-1 bg-purple-300 rounded-full opacity-70" style="left: 50%; animation-delay: 4s;"></div>
+            <div class="particle absolute w-2 h-2 bg-pink-300 rounded-full opacity-70" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="particle absolute w-3 h-3 bg-indigo-300 rounded-full opacity-70" style="left: 70%; animation-delay: 6s;"></div>
+            <div class="particle absolute w-1 h-1 bg-red-300 rounded-full opacity-70" style="left: 80%; animation-delay: 7s;"></div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">About Us</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Leading the way in precision testing and calibration services with NABL accreditation
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23f8fafc'/><rect x='50' y='50' width='300' height='200' fill='%23e2e8f0' rx='10'/><circle cx='200' cy='120' r='30' fill='%233b82f6'/><rect x='120' y='160' width='160' height='8' fill='%236b7280' rx='4'/><rect x='140' y='180' width='120' height='6' fill='%239ca3af' rx='3'/><text x='200' y='250' text-anchor='middle' fill='%234b5563' font-family='Arial' font-size='14'>Professional Lab Team</text></svg>" alt="Professional Lab Team" class="w-full h-64 object-cover rounded-lg mb-6">
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Our Journey of Excellence</h3>
+                    <div class="space-y-6">
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg relative">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                    🏆
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-semibold">NABL Accreditation</h4>
+                                    <p class="text-gray-600">Certified for precision and reliability</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg relative">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                    🔬
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-semibold">Advanced Equipment</h4>
+                                    <p class="text-gray-600">State-of-the-art testing instruments</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item bg-white p-6 rounded-lg shadow-lg relative">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                    👥
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-semibold">Expert Team</h4>
+                                    <p class="text-gray-600">Qualified professionals with years of experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 mt-8 leading-relaxed">
+                        Accurate Testing & Analysis (OPC) Pvt. Ltd., under the leadership of Mr. Harshikesh Kumar, has established itself as a premier NABL accredited laboratory in Delhi. Located in Shyam Vihar, Dwarka, we specialize in comprehensive calibration and testing services that ensure accuracy, reliability, and compliance with national and international standards.
+                    </p>
+                    
+                    <p class="text-gray-700 mt-4 leading-relaxed">
+                        Our mission is to provide precise, reliable, and timely testing services that help our clients maintain the highest standards of quality and safety. With our state-of-the-art equipment and expert team, we deliver results you can trust.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive testing and calibration solutions for all your quality assurance needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="card-3d h-80 relative">
+                    <div class="card-front bg-white border-2 border-blue-500 rounded-2xl p-8 text-gray-800 shadow-xl hover:border-green-500 hover:shadow-green-200 transition-all duration-300">
+                        <div class="text-6xl mb-4">⚙️</div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">Calibration Services</h3>
+                        <p class="text-gray-700">Precision calibration for all types of measuring instruments</p>
+                    </div>
+                    <div class="card-back bg-green-500 rounded-2xl p-8 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-4">Calibration Services</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Electrical instruments</li>
+                            <li>• Mechanical instruments</li>
+                            <li>• Pressure & temperature</li>
+                            <li>• Dimensional measurements</li>
+                            <li>• On-site calibration</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="card-3d h-80 relative">
+                    <div class="card-front bg-white border-2 border-blue-500 rounded-2xl p-8 text-gray-800 shadow-xl hover:border-green-500 hover:shadow-green-200 transition-all duration-300">
+                        <div class="text-6xl mb-4">💧</div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">Water Testing</h3>
+                        <p class="text-gray-700">Comprehensive water quality analysis and testing</p>
+                    </div>
+                    <div class="card-back bg-green-500 rounded-2xl p-8 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-4">Water Testing</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Drinking water analysis</li>
+                            <li>• RO/Borewell testing</li>
+                            <li>• Effluent testing</li>
+                            <li>• Heavy metals detection</li>
+                            <li>• Microbial analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="card-3d h-80 relative">
+                    <div class="card-front bg-white border-2 border-blue-500 rounded-2xl p-8 text-gray-800 shadow-xl hover:border-green-500 hover:shadow-green-200 transition-all duration-300">
+                        <div class="text-6xl mb-4">🌬️</div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">Air Testing</h3>
+                        <p class="text-gray-700">Environmental air quality monitoring and analysis</p>
+                    </div>
+                    <div class="card-back bg-green-500 rounded-2xl p-8 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-4">Air Testing</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Particle count analysis</li>
+                            <li>• HEPA filter integrity</li>
+                            <li>• Noise level measurement</li>
+                            <li>• Light measurement</li>
+                            <li>• Microbial air sampling</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="card-3d h-80 relative">
+                    <div class="card-front bg-white border-2 border-blue-500 rounded-2xl p-8 text-gray-800 shadow-xl hover:border-green-500 hover:shadow-green-200 transition-all duration-300">
+                        <div class="text-6xl mb-4">🏭</div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">Cleanroom Validation</h3>
+                        <p class="text-gray-700">Complete cleanroom testing and validation services</p>
+                    </div>
+                    <div class="card-back bg-green-500 rounded-2xl p-8 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-4">Cleanroom Validation</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Airflow visualization</li>
+                            <li>• Particle monitoring</li>
+                            <li>• Temperature mapping</li>
+                            <li>• Humidity control</li>
+                            <li>• Pressure differential</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="card-3d h-80 relative">
+                    <div class="card-front bg-white border-2 border-blue-500 rounded-2xl p-8 text-gray-800 shadow-xl hover:border-green-500 hover:shadow-green-200 transition-all duration-300">
+                        <div class="text-6xl mb-4">🔬</div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">Material Testing</h3>
+                        <p class="text-gray-700">Advanced material analysis and characterization</p>
+                    </div>
+                    <div class="card-back bg-green-500 rounded-2xl p-8 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-4">Material Testing</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Tensile strength testing</li>
+                            <li>• Chemical composition</li>
+                            <li>• Hardness testing</li>
+                            <li>• Corrosion analysis</li>
+                            <li>• Spectral analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="card-3d h-80 relative">
+                    <div class="card-front bg-white border-2 border-blue-500 rounded-2xl p-8 text-gray-800 shadow-xl hover:border-green-500 hover:shadow-green-200 transition-all duration-300">
+                        <div class="text-6xl mb-4">🚚</div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">On-site Calibration</h3>
+                        <p class="text-gray-700">Convenient on-location calibration services</p>
+                    </div>
+                    <div class="card-back bg-green-500 rounded-2xl p-8 text-white shadow-xl">
+                        <h3 class="text-xl font-bold mb-4">On-site Calibration</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Mobile calibration units</li>
+                            <li>• Minimal downtime</li>
+                            <li>• Certified technicians</li>
+                            <li>• Same-day reports</li>
+                            <li>• Emergency services</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Water Testing -->
+    <section id="water-testing" class="py-20 water-bg">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Water Testing Services</h2>
+                    <p class="text-xl mb-8 opacity-90">
+                        Comprehensive water quality analysis ensuring safety and compliance with national standards
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4">🚰 Drinking Water Analysis</h3>
+                            <p class="opacity-90">Complete testing of drinking water for physical, chemical, and biological parameters as per IS 10500 standards.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4">🏭 Industrial Water Testing</h3>
+                            <p class="opacity-90">RO water, borewell water, and process water testing for industrial applications and compliance.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4">🌊 Effluent Testing</h3>
+                            <p class="opacity-90">Wastewater analysis for CPCB/SPCB compliance, heavy metals detection, and environmental safety.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4">🦠 Microbial Testing</h3>
+                            <p class="opacity-90">Detection of harmful bacteria, viruses, and other microorganisms in water samples.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <svg viewBox="0 0 300 400" class="w-80 h-96">
+                            <!-- Beaker -->
+                            <path d="M80 50 L80 200 Q80 250 100 280 L200 280 Q220 250 220 200 L220 50 Z" 
+                                  fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.8)" stroke-width="3"/>
+                            
+                            <!-- Water with animation -->
+                            <path d="M85 200 Q85 240 100 270 L200 270 Q215 240 215 200 L215 180 Q210 175 200 175 L100 175 Q90 175 85 180 Z" 
+                                  fill="rgba(0,200,255,0.6)" class="wave-animation"/>
+                            
+                            <!-- Bubbles -->
+                            <circle cx="120" cy="220" r="3" fill="rgba(255,255,255,0.8)" class="floating"/>
+                            <circle cx="160" cy="240" r="2" fill="rgba(255,255,255,0.6)" class="floating" style="animation-delay: 0.5s"/>
+                            <circle cx="180" cy="210" r="4" fill="rgba(255,255,255,0.7)" class="floating" style="animation-delay: 1s"/>
+                            
+                            <!-- Measurement marks -->
+                            <line x1="70" y1="100" x2="80" y2="100" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                            <line x1="70" y1="150" x2="80" y2="150" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                            <line x1="70" y1="200" x2="80" y2="200" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                            
+                            <!-- Labels -->
+                            <text x="60" y="105" fill="rgba(255,255,255,0.9)" font-size="12" font-family="Arial">500ml</text>
+                            <text x="60" y="155" fill="rgba(255,255,255,0.9)" font-size="12" font-family="Arial">250ml</text>
+                            <text x="60" y="205" fill="rgba(255,255,255,0.9)" font-size="12" font-family="Arial">100ml</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Air Testing -->
+    <section id="air-testing" class="py-20 air-bg">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center order-2 md:order-1">
+                    <div class="relative">
+                        <svg viewBox="0 0 400 300" class="w-96 h-72">
+                            <!-- Cleanroom outline -->
+                            <rect x="50" y="50" width="300" height="200" fill="rgba(255,255,255,0.1)" 
+                                  stroke="rgba(255,255,255,0.8)" stroke-width="2" rx="10"/>
+                            
+                            <!-- HEPA filter -->
+                            <rect x="60" y="60" width="280" height="20" fill="rgba(255,255,255,0.3)" 
+                                  stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                            
+                            <!-- Airflow arrows -->
+                            <g class="wave-animation">
+                                <path d="M100 90 L100 110 M95 105 L100 110 L105 105" 
+                                      stroke="rgba(0,255,200,0.8)" stroke-width="2" fill="none"/>
+                                <path d="M150 90 L150 110 M145 105 L150 110 L155 105" 
+                                      stroke="rgba(0,255,200,0.8)" stroke-width="2" fill="none" style="animation-delay: 0.2s"/>
+                                <path d="M200 90 L200 110 M195 105 L200 110 L205 105" 
+                                      stroke="rgba(0,255,200,0.8)" stroke-width="2" fill="none" style="animation-delay: 0.4s"/>
+                                <path d="M250 90 L250 110 M245 105 L250 110 L255 105" 
+                                      stroke="rgba(0,255,200,0.8)" stroke-width="2" fill="none" style="animation-delay: 0.6s"/>
+                                <path d="M300 90 L300 110 M295 105 L300 110 L305 105" 
+                                      stroke="rgba(0,255,200,0.8)" stroke-width="2" fill="none" style="animation-delay: 0.8s"/>
+                            </g>
+                            
+                            <!-- Particles -->
+                            <circle cx="120" cy="140" r="1.5" fill="rgba(255,100,100,0.8)" class="floating"/>
+                            <circle cx="180" cy="160" r="1" fill="rgba(100,255,100,0.8)" class="floating" style="animation-delay: 0.3s"/>
+                            <circle cx="240" cy="180" r="2" fill="rgba(100,100,255,0.8)" class="floating" style="animation-delay: 0.6s"/>
+                            <circle cx="160" cy="200" r="1.5" fill="rgba(255,255,100,0.8)" class="floating" style="animation-delay: 0.9s"/>
+                            <circle cx="280" cy="140" r="1" fill="rgba(255,100,255,0.8)" class="floating" style="animation-delay: 1.2s"/>
+                            
+                            <!-- Equipment -->
+                            <rect x="320" y="180" width="25" height="40" fill="rgba(255,255,255,0.4)" 
+                                  stroke="rgba(255,255,255,0.8)" stroke-width="1" rx="3"/>
+                            <circle cx="332" cy="190" r="3" fill="rgba(0,255,0,0.8)" class="glow-pulse"/>
+                            
+                            <!-- Labels -->
+                            <text x="200" y="280" text-anchor="middle" fill="rgba(255,255,255,0.9)" 
+                                  font-size="14" font-family="Arial">Cleanroom Environment</text>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="text-gray-800 order-1 md:order-2">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Air Testing Services</h2>
+                    <p class="text-xl mb-8 text-gray-700">
+                        Advanced air quality monitoring and cleanroom validation for optimal environmental conditions
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-lg p-6 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-4 text-blue-600">🔬 Particle Count Analysis</h3>
+                            <p class="text-gray-700">Precise measurement of airborne particles to ensure cleanroom classification and compliance.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-lg p-6 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-4 text-green-600">🌪️ HEPA Filter Integrity</h3>
+                            <p class="text-gray-700">Comprehensive testing of HEPA filter performance and leak detection for optimal filtration.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-lg p-6 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-4 text-purple-600">📊 Environmental Monitoring</h3>
+                            <p class="text-gray-700">Noise level measurement, light intensity testing, and comprehensive environmental assessment.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-lg p-6 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-4 text-orange-600">🦠 Microbial Air Sampling</h3>
+                            <p class="text-gray-700">Detection and quantification of airborne microorganisms for sterile environment validation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instruments -->
+    <section id="instruments" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Our Instruments</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    State-of-the-art equipment ensuring precise and reliable testing results
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Instrument 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-3xl">
+                            📊
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Spectrophotometer</h3>
+                        <p class="text-gray-600 text-sm mb-4">Advanced optical analysis for precise material characterization and chemical composition testing.</p>
+                        <div class="text-blue-600 font-semibold">UV-Vis Range</div>
+                    </div>
+                </div>
+                
+                <!-- Instrument 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center text-white text-3xl">
+                            🔊
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Sound Level Meter</h3>
+                        <p class="text-gray-600 text-sm mb-4">Professional noise measurement for environmental compliance and workplace safety assessment.</p>
+                        <div class="text-green-600 font-semibold">Class 1 Precision</div>
+                    </div>
+                </div>
+                
+                <!-- Instrument 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white text-3xl">
+                            ⚡
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Particle Counter</h3>
+                        <p class="text-gray-600 text-sm mb-4">High-precision airborne particle detection for cleanroom validation and air quality monitoring.</p>
+                        <div class="text-purple-600 font-semibold">0.3μm Sensitivity</div>
+                    </div>
+                </div>
+                
+                <!-- Instrument 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-orange-500 to-red-600 rounded-full flex items-center justify-center text-white text-3xl">
+                            🌬️
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Air Sampler</h3>
+                        <p class="text-gray-600 text-sm mb-4">Microbial air sampling for sterile environment validation and contamination control.</p>
+                        <div class="text-orange-600 font-semibold">Active Sampling</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <p class="text-lg text-gray-700 max-w-4xl mx-auto leading-relaxed">
+                    Our laboratory is equipped with the latest generation of analytical instruments, each calibrated and maintained to the highest standards. From spectrophotometers for chemical analysis to particle counters for cleanroom validation, every instrument is selected for its precision, reliability, and compliance with international standards. Our sound level meters ensure accurate noise measurements for environmental compliance, while our air samplers provide comprehensive microbial analysis for sterile environments. Each piece of equipment undergoes regular calibration and maintenance to guarantee consistent, accurate results that you can trust for your critical quality assurance needs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blogs -->
+    <section id="blogs" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Knowledge Hub</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Stay informed with the latest insights in testing, calibration, and quality assurance
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Blog 1 -->
+                <article class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            🏆
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Why NABL Accreditation Matters</h3>
+                            <p class="text-gray-600">Quality Assurance • 5 min read</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        NABL (National Accreditation Board for Testing and Calibration Laboratories) accreditation is not just a certification—it's a commitment to excellence. When you choose a NABL-accredited laboratory, you're ensuring that your testing results meet the highest international standards. This accreditation demonstrates technical competence, impartiality, and consistent operation according to internationally accepted standards like ISO/IEC 17025.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        For businesses, NABL accreditation means confidence in results, regulatory compliance, and global acceptance of test reports. It eliminates the need for retesting, reduces costs, and ensures that your products meet quality requirements across different markets.
+                    </p>
+                </article>
+                
+                <!-- Blog 2 -->
+                <article class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            ⚙️
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Role of Calibration in Safety</h3>
+                            <p class="text-gray-600">Safety & Compliance • 4 min read</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Calibration is the backbone of measurement accuracy and, consequently, safety in industrial operations. When instruments drift from their intended specifications, the consequences can range from product quality issues to catastrophic safety failures. Regular calibration ensures that measuring instruments provide accurate, reliable readings that form the basis for critical decisions.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        In industries like pharmaceuticals, aerospace, and manufacturing, calibrated instruments are essential for maintaining product quality, ensuring worker safety, and meeting regulatory requirements. A well-implemented calibration program not only prevents accidents but also optimizes operational efficiency and reduces long-term costs.
+                    </p>
+                </article>
+                
+                <!-- Blog 3 -->
+                <article class="bg-gradient-to-br from-purple-50 to-violet-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            🌍
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Environmental Testing for Future</h3>
+                            <p class="text-gray-600">Environment • 6 min read</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        As environmental concerns continue to grow, the role of environmental testing becomes increasingly critical. From monitoring air and water quality to ensuring compliance with environmental regulations, testing laboratories play a vital role in protecting public health and the environment. Advanced testing methods now allow us to detect pollutants at unprecedented levels of sensitivity.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        The future of environmental testing lies in real-time monitoring, automated systems, and predictive analytics. These technologies enable proactive environmental management, helping organizations prevent pollution before it occurs and maintain sustainable operations that protect both business interests and environmental health.
+                    </p>
+                </article>
+                
+                <!-- Blog 4 -->
+                <article class="bg-gradient-to-br from-orange-50 to-amber-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            🔬
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Instruments in Modern Labs</h3>
+                            <p class="text-gray-600">Technology • 5 min read</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Modern laboratories are experiencing a technological revolution. From AI-powered analytical instruments to automated sample handling systems, technology is transforming how we conduct testing and analysis. These advances not only improve accuracy and efficiency but also enable new types of analysis that were previously impossible or impractical.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        The integration of IoT sensors, cloud computing, and machine learning is creating smart laboratories that can self-monitor, predict maintenance needs, and optimize testing protocols automatically. This technological evolution is making high-quality testing more accessible and cost-effective for businesses of all sizes.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-gray-900 to-blue-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Contact Us</h2>
+                <p class="text-xl opacity-90 max-w-3xl mx-auto">
+                    Get in touch with our experts for all your testing and calibration needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <div class="space-y-8">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-2xl mr-6">
+                                📞
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Phone</h3>
+                                <p class="text-lg opacity-90">+91 6307862604</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-2xl mr-6">
+                                📧
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Email</h3>
+                                <p class="text-lg opacity-90">info@accuratetesting.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-2xl mr-6">
+                                📍
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Address</h3>
+                                <p class="text-lg opacity-90">Shyam Vihar, Dwarka<br>Delhi, India</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-2xl mr-6">
+                                👨‍💼
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Owner</h3>
+                                <p class="text-lg opacity-90">Mr. Harshikesh Kumar</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map placeholder -->
+                    <div class="mt-12 bg-gray-800 rounded-2xl p-8 text-center">
+                        <div class="text-6xl mb-4">🗺️</div>
+                        <h3 class="text-xl font-bold mb-2">Visit Our Laboratory</h3>
+                        <p class="">Located in the heart of Dwarka, Delhi</p>
+                         <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.998657880615!2d77.00144297549961!3d28.5998170756826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1130f7fdf5fd%3A0x546966b08b478c7!2sAccutech%20Technical%20Services%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1759661022537!5m2!1sen!2sin" 
+
+      width="100%" 
+      height="400" 
+      style="border:3;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+                    </div>
+                </div>
+               
+                
+                
+                <!-- Contact Form -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                    <form onsubmit="handleContactForm(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Name *</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your full name">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Service Required</label>
+                            <select class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <option value="" class="text-gray-800">Select a service</option>
+                                <option value="calibration" class="text-gray-800">Calibration Services</option>
+                                <option value="water-testing" class="text-gray-800">Water Testing</option>
+                                <option value="air-testing" class="text-gray-800">Air Testing</option>
+                                <option value="cleanroom" class="text-gray-800">Cleanroom Validation</option>
+                                <option value="material" class="text-gray-800">Material Testing</option>
+                                <option value="onsite" class="text-gray-800">On-site Calibration</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12" style="background-color: #003366; color: white;">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">🧪 Accurate Testing</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        NABL Accredited Laboratory providing precision testing and calibration services with excellence and reliability.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Calibration</a></li>
+                        <li><a href="#water-testing" class="hover:text-white transition-colors">Water Testing</a></li>
+                        <li><a href="#air-testing" class="hover:text-white transition-colors">Air Testing</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Material Testing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#instruments" class="hover:text-white transition-colors">Our Instruments</a></li>
+                        <li><a href="#blogs" class="hover:text-white transition-colors">Knowledge Hub</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>📞 +91 6307862604</p>
+                        <p>📧 info@accuratetesting.com</p>
+                        <p>📍 Shyam Vihar, Dwarka, Delhi</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Accurate Testing & Analysis (OPC) Pvt. Ltd. All rights reserved. | NABL Accredited Laboratory</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <button class="whatsapp-btn w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110" onclick="openWhatsApp()">
+        📱
+    </button>
+
+    <button class="chatbot-btn w-14 h-14 bg-blue-500 hover:bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl shadow-lg transition-all duration-300 transform hover:scale-110" onclick="toggleChatbot()">
+        💬
+    </button>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbot-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center">
+        <div class="bg-white rounded-2xl p-6 m-4 max-w-md w-full max-h-96 flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">🤖 Lab Assistant</h3>
+                <button onclick="toggleChatbot()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="chat-messages" class="flex-1 overflow-y-auto mb-4 space-y-3">
+                <div class="bg-blue-100 p-3 rounded-lg">
+                    <p class="text-sm text-gray-800">Hello! I'm here to help you with information about our testing and calibration services. How can I assist you today?</p>
+                </div>
+            </div>
+            
+            <div class="flex gap-2">
+                <input type="text" id="chat-input" placeholder="Type your message..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" onkeypress="handleChatKeypress(event)">
+                <button onclick="sendChatMessage()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            // Mobile menu implementation would go here
+            console.log('Mobile menu toggled');
+        }
+
+        // Contact form handler
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Thank you for your message! We will get back to you soon.');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // WhatsApp integration
+        function openWhatsApp() {
+            const phoneNumber = '916307862604';
+            const message = 'Hello! I would like to know more about your testing and calibration services.';
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Chatbot functionality
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbot-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+            
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chat-messages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'bg-gray-100 p-3 rounded-lg ml-8';
+            userMessage.innerHTML = `<p class="text-sm text-gray-800">${message}</p>`;
+            messagesContainer.appendChild(userMessage);
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate bot response
+            setTimeout(() => {
+                const botResponse = getBotResponse(message.toLowerCase());
+                const botMessage = document.createElement('div');
+                botMessage.className = 'bg-blue-100 p-3 rounded-lg mr-8';
+                botMessage.innerHTML = `<p class="text-sm text-gray-800">${botResponse}</p>`;
+                messagesContainer.appendChild(botMessage);
+                
+                // Scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            const responses = {
+                'hello': 'Hello! How can I help you with our testing services today?',
+                'hi': 'Hi there! What would you like to know about our laboratory services?',
+                'services': 'We offer calibration, water testing, air testing, cleanroom validation, material testing, and on-site calibration services.',
+                'water': 'Our water testing includes drinking water analysis, RO/borewell testing, effluent testing, and microbial analysis.',
+                'air': 'We provide particle count analysis, HEPA filter integrity testing, noise measurement, and microbial air sampling.',
+                'calibration': 'We offer precision calibration for electrical, mechanical, pressure, temperature, and dimensional measuring instruments.',
+                'price': 'Pricing depends on the specific service and requirements. Please call us at +91 6307862604 for a detailed quote.',
+                'contact': 'You can reach us at +91 6307862604 or visit us at Shyam Vihar, Dwarka, Delhi.',
+                'nabl': 'Yes, we are NABL accredited, ensuring our testing meets the highest international standards.',
+                'location': 'We are located in Shyam Vihar, Dwarka, Delhi. We also provide on-site services.',
+                'time': 'Our turnaround time varies by service. Most tests are completed within 3-5 business days.',
+                'default': 'I can help you with information about our testing services, pricing, location, and more. You can also call us directly at +91 6307862604.'
+            };
+            
+            for (const [key, response] of Object.entries(responses)) {
+                if (message.includes(key)) {
+                    return response;
+                }
+            }
+            
+            return responses.default;
+        }
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.backdropFilter = 'blur(10px)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for scroll animations
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'984bf1a0d1f791e8',t:'MTc1ODgxODIyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
